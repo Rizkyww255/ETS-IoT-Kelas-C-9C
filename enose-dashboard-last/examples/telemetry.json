@@ -1,0 +1,19 @@
+{
+  "device_id": "enose-01",
+  "prediction": "Arabica",
+  "confidence_pct": 95.5,
+  "source": "simulation",
+  "timestamp": "2026-10-17T17:00:00Z",
+  "sensors": {
+    "mq6": 1460,
+    "mq135": 2220,
+    "mq7": 1800,
+    "mq3": 1050,
+    "tgs2602": 1610,
+    "tgs2620": 2450,
+    "tgs2611": 1200,
+    "tgs2600": 1990
+  },
+  "sensor_unit": "mV",
+  "environment": {"dht1_temp":28.5,"dht1_hum":65.2,"dht2_temp":28.7,"dht2_hum":64.9}
+}

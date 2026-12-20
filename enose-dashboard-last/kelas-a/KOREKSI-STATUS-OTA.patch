@@ -1,0 +1,92 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -94,16 +94,38 @@
+     Ok(())
+ }
+ 
++// Sertakan identitas dan versi berjalan di setiap laporan proses OTA.
++fn publish_ota_state(
++    client_mutex: &Option<Arc<Mutex<EspMqttClient<'static>>>>,
++    state: &str,
++    error: Option<&str>,
++) {
++    if let Some(mutex) = client_mutex {
++        if let Ok(mut client) = mutex.lock() {
++            let mut payload = serde_json::json!({
++                "device_id": "esp32s3_enose",
++                "current_fw_title": FIRMWARE_TITLE,
++                "current_fw_version": FIRMWARE_VERSION,
++                "fw_state": state
++            });
++            if let Some(message) = error {
++                payload["fw_error"] = serde_json::json!(message);
++            }
++            if let Err(error) = client.publish(
++                HIVEMQ_TOPIC, QoS::AtLeastOnce, false, payload.to_string().as_bytes(),
++            ) {
++                log::warn!("Laporan OTA belum terkirim: {:?}", error);
++            }
++        }
++    }
++}
++
+ /// Eksekusi OTA Update dengan mendownload file biner dari URL HTTP/HTTPS
+ fn perform_ota(url: &str, client_mutex: Option<Arc<Mutex<EspMqttClient<'static>>>>) -> Result<()> {
+     log::info!("=== MEMULAI PROSES OTA UPDATE ===");
+     log::info!("Mengunduh biner firmware dari: {}", url);
+ 
+-    if let Some(ref m) = client_mutex {
+-        if let Ok(mut c) = m.lock() {
+-            let _ = c.publish(HIVEMQ_TOPIC, QoS::AtLeastOnce, false, br#"{"fw_state": "DOWNLOADING"}"#);
+-        }
+-    }
++    publish_ota_state(&client_mutex, "DOWNLOADING", None);
+ 
+     let mut ota = EspOta::new()?;
+     let mut work = ota.initiate_update()?;
+@@ -119,12 +141,7 @@
+ 
+     let status = client.status();
+     if status != 200 {
+-        if let Some(ref m) = client_mutex {
+-            if let Ok(mut c) = m.lock() {
+-                let err_payload = format!(r#"{{"fw_state": "FAILED", "fw_error": "HTTP status {}"}}"#, status);
+-                let _ = c.publish(HIVEMQ_TOPIC, QoS::AtLeastOnce, false, err_payload.as_bytes());
+-            }
+-        }
++        publish_ota_state(&client_mutex, "FAILED", Some(&format!("HTTP status {}", status)));
+         anyhow::bail!("Download gagal, HTTP status: {}", status);
+     }
+ 
+@@ -142,19 +159,11 @@
+     }
+ 
+     log::info!("Download selesai total {} bytes. Memverifikasi partisi...", total_downloaded);
+-    if let Some(ref m) = client_mutex {
+-        if let Ok(mut c) = m.lock() {
+-            let _ = c.publish(HIVEMQ_TOPIC, QoS::AtLeastOnce, false, br#"{"fw_state": "APPLYING"}"#);
+-        }
+-    }
++    publish_ota_state(&client_mutex, "APPLYING", None);
+ 
+     work.complete()?;
+ 
+-    if let Some(ref m) = client_mutex {
+-        if let Ok(mut c) = m.lock() {
+-            let _ = c.publish(HIVEMQ_TOPIC, QoS::AtLeastOnce, false, br#"{"fw_state": "UPDATED"}"#);
+-        }
+-    }
++    publish_ota_state(&client_mutex, "UPDATED", None);
+ 
+     log::info!("OTA Berhasil! ESP32-S3 akan restart dalam 2 detik ke firmware baru...");
+     thread::sleep(Duration::from_secs(2));
+@@ -275,7 +284,8 @@
+                                         .name("ota_task".into())
+                                         .stack_size(16384)
+                                         .spawn(move || {
+-                                            if let Err(e) = perform_ota(&url_string, Some(client_ref)) {
++                                            if let Err(e) = perform_ota(&url_string, Some(client_ref.clone())) {
++                                                publish_ota_state(&Some(client_ref), "FAILED", Some(&e.to_string()));
+                                                 log::error!("Proses OTA GAGAL: {:?}", e);
+                                                 ota_flag.store(false, Ordering::Relaxed);
+                                             }

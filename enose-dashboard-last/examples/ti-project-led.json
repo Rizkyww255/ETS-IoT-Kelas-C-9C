@@ -1,0 +1,11 @@
+{
+  "source": "simulation",
+  "test_id": "ti-project-led-001",
+  "status_led": "NYALA",
+  "warna": "HIJAU",
+  "r": 0,
+  "g": 60,
+  "b": 0,
+  "current_fw_version": "2.0.0",
+  "current_fw_title": "esp32-fw"
+}

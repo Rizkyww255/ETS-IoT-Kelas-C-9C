@@ -1,0 +1,8 @@
+{
+  "name": "enose-dashboard",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Dashboard lokal E-Nose kopi untuk Kelompok C Teknik Instrumentasi ITS",
+  "scripts": { "start": "node serve.mjs", "check": "node --check app.js && node --check data.js && node --check ota.js && node --check firmware.mjs && node --check serve.mjs", "test":"node --test" },
+  "engines": { "node": ">=18" }
+}

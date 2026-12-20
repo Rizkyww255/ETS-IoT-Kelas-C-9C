@@ -1,0 +1,13 @@
+{
+  "id": "0dc2e255-7dcc-448c-9b19-d1fa46a3aae6",
+  "filename": "firmware_v2.bin",
+  "device_id": "esp32s3_enose",
+  "version": "1.0.1",
+  "target": "ESP32-S3",
+  "size_bytes": 1447280,
+  "sha256": "6b6f31eb4d8786a2ae6d812c377e032aef7e62cb486bc0c7365ebc10ed528db9",
+  "uploaded_at": "2026-10-19T13:02:56.273Z",
+  "storage_status": "stored_locally",
+  "device_status": "not_sent",
+  "download_path": "/firmware/0dc2e255-7dcc-448c-9b19-d1fa46a3aae6.bin"
+}

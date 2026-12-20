@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3">
+  <meta name="description" content="Dashboard lokal E-Nose kopi — proyek Teknologi IoT, Teknik Instrumentasi ITS.">
+  <title>E.Nose — Coffee Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%233b5747'/%3E%3Cellipse cx='24' cy='24' rx='10' ry='15' transform='rotate(35 24 24)' fill='%23eee7d4'/%3E%3Cpath d='M30 13C17 18 31 29 18 35' fill='none' stroke='%233b5747' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ota.js" defer></script>
+  <script src="platform5c.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 13h4l3-8 5 15 3-9h5"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><path d="M10 10h4v4h-4z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3c0 10-2 16-9 16a7 7 0 0 1-7-7C4 5 10 3 20 3ZM3 21 15 9"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-3 2-2a5 5 0 0 1 7 7l-2 2m-3 5-2 2a5 5 0 0 1-7-7l2-2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Lewati ke dashboard</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="E.Nose, beranda">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="14" transform="rotate(35 20 20)" fill="currentColor"/><path d="M25 10C13 15 27 25 15 31" fill="none" stroke="#3b5747" stroke-width="2.8"/></svg></span>
+      <span>E.Nose<span class="brand-sub">COFFEE INTELLIGENCE</span></span>
+    </a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav aria-label="Navigasi utama">
+      <a class="nav-link active" href="#overview"><svg class="icon"><use href="#i-grid"/></svg>Ringkasan<span class="nav-indicator"></span></a>
+      <a class="nav-link" href="#platform5c"><svg class="icon"><use href="#i-wave"/></svg>Platform 5C</a>
+      <a class="nav-link" href="#history"><svg class="icon"><use href="#i-clock"/></svg>Riwayat pembacaan</a>
+      <a class="nav-link" href="#ota"><svg class="icon"><use href="#i-chip"/></svg>Firmware OTA</a>
+      <a class="nav-link" href="#workflow"><svg class="icon"><use href="#i-link"/></svg>Alur sistem</a>
+    </nav>
+    <div class="team"><span class="team-avatar">C</span><div><strong>Project IoT</strong><span>Teknik Instrumentasi · ITS</span></div></div>
+  </aside>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>/</span> <strong>Dashboard E-Nose</strong></div>
+      <div class="topbar-right"><span class="local-badge"><span class="dot"></span>Workspace lokal</span><span id="today" class="today"></span></div>
+    </header>
+    <main id="main">
+      <section id="overview" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">SENSOR MONITORING</p><h1 id="page-title">Dashboard E-Nose<span>.</span></h1><p class="subtitle">Pemantauan data sensor dan hasil klasifikasi kopi berbasis IoT.</p></div>
+          <div class="heading-actions"><button class="button secondary" id="import-button"><svg class="icon"><use href="#i-code"/></svg>Masukkan JSON</button><button class="button primary" id="export-button"><svg class="icon"><use href="#i-download"/></svg>Ekspor CSV</button></div>
+        </div>
+
+        <div class="demo-banner" id="mode-banner">
+          <div class="banner-copy"><span class="banner-icon"><svg class="icon"><use href="#i-info"/></svg></span><div><strong id="mode-title">Mode simulasi</strong><span id="mode-description">Menunggu API backend lokal.</span></div></div>
+          <button class="text-button" id="stream-button" type="button" aria-pressed="false">Jeda stream</button><button class="text-button" id="simulation-button"><svg class="icon"><use href="#i-pause"/></svg><span>Jeda simulasi</span></button>
+        </div>
+
+        <div class="live-controls">
+          <label class="select-label mode-control"><span>Mode</span><select id="mode-select"><option value="live">Live · backend</option><option value="simulation">Simulasi · lokal</option></select></label>
+          <label class="select-label" id="simulation-profile-control" hidden><span>Contoh data</span><select id="simulation-profile"><option value="led">LED &amp; firmware</option><option value="sensors">8 sensor E-Nose</option></select></label>
+          <label class="select-label"><span>Perangkat</span><select id="device-filter"><option value="">Semua perangkat · terbaru</option></select></label>
+          <label class="select-label"><span>Satuan grafik</span><select id="display-unit"><option value="native">Asli</option><option value="V">Volt (V)</option></select></label>
+          <p id="mode-help">Pesan dari backend · sumber simulasi tetap ditandai.</p>
+        </div>
+
+        <section class="panel device-telemetry" id="device-telemetry" aria-labelledby="telemetry-title" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">DEVICE TELEMETRY</p><h2 id="telemetry-title">LED &amp; firmware</h2><p class="panel-subtitle" id="telemetry-device"></p></div><span class="source-pill" id="telemetry-source"></span></div>
+          <div class="device-telemetry-grid">
+            <article class="device-reading"><span>Status LED</span><strong id="led-status">Belum dilaporkan</strong><small id="led-status-at">Menunggu status LED</small></article>
+            <article class="device-reading"><span>Warna lampu</span><div class="led-color-value"><i id="led-swatch" aria-hidden="true" hidden></i><strong id="led-color">Belum dilaporkan</strong></div><small id="led-rgb">RGB belum dilaporkan</small></article>
+            <article class="device-reading"><span>Versi firmware aktif</span><strong id="reported-fw-version">Belum dilaporkan</strong><small id="reported-fw-title">Judul firmware belum dilaporkan</small></article>
+            <article class="device-reading"><span>Status OTA yang dilaporkan</span><strong id="reported-fw-state">Belum dilaporkan</strong><small id="reported-fw-state-at">Menunggu laporan OTA</small></article>
+          </div>
+          <p class="telemetry-note" id="telemetry-note"></p><p class="form-error telemetry-error" id="reported-fw-error" hidden></p>
+        </section>
+
+        <div class="metrics-grid">
+          <article class="metric-card prediction-metric"><div class="metric-top"><span>Prediksi terbaru</span><span class="metric-icon"><svg class="icon"><use href="#i-leaf"/></svg></span></div><strong class="metric-value" id="prediction">—</strong><div class="metric-bottom"><span class="mini-tag" id="prediction-source">Simulasi</span><span id="device">enose-01</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Confidence</span><span class="metric-icon"><svg class="icon"><use href="#i-check"/></svg></span></div><strong class="metric-value"><span id="confidence">—</span><small>%</small></strong><div class="confidence-track" aria-hidden="true"><span id="confidence-fill"></span></div><p class="metric-note">Skor prediksi, bukan akurasi model.</p></article>
+          <article class="metric-card"><div class="metric-top"><span>Kanal sensor gas</span><span class="metric-icon"><svg class="icon"><use href="#i-wave"/></svg></span></div><strong class="metric-value"><span id="sensor-count">8</span><small>kanal</small></strong><p class="metric-note" id="sensor-note">4 MQ + 4 TGS · nilai simulasi</p></article>
+          <article class="metric-card"><div class="metric-top"><span>Pesan dalam tampilan</span><span class="metric-icon"><svg class="icon"><use href="#i-clock"/></svg></span></div><strong class="metric-value" id="sample-count">0</strong><p class="metric-note">Sesuai mode dan perangkat yang dipilih.</p></article>
+        </div>
+
+        <div class="monitor-grid">
+          <section class="panel chart-panel" aria-labelledby="chart-title">
+            <div class="panel-heading"><div><p class="eyebrow">SENSOR RESPONSE</p><h2 id="chart-title">Jejak aroma</h2><p class="panel-subtitle" id="chart-subtitle">Respons kanal sensor pada pesan terbaru.</p></div><label class="select-label"><span class="sr-only">Jumlah pesan pada grafik</span><select id="chart-window"><option value="20">20 pesan terakhir</option><option value="50">50 pesan terakhir</option><option value="100">100 pesan terakhir</option></select></label></div>
+            <div class="channel-actions"><button type="button" class="text-button" id="all-channels">Semua kanal</button><button type="button" class="text-button" id="invert-channels">Balik pilihan</button><span>Klik legenda untuk memilih kanal</span></div><div class="chart-legend" id="chart-legend"></div>
+            <div class="chart-area" id="chart-area"><svg id="sensor-chart" role="img" aria-label="Grafik respons sensor terhadap waktu" viewBox="0 0 760 260"></svg><div class="chart-empty" id="chart-empty" hidden>Belum ada nilai sensor pada pesan ini.<br>JSON prediksi tetap dapat ditampilkan.</div></div>
+            <div class="chart-footer"><span><span class="dot"></span><span id="chart-unit">Tegangan contoh · mV</span></span><span id="updated-at">Menyiapkan simulasi…</span></div>
+          </section>
+
+          <section class="panel channels-panel" aria-labelledby="channels-title"><div class="panel-heading"><div><p class="eyebrow">LATEST READING</p><h2 id="channels-title">8 sensor gas</h2></div><span class="soft-icon"><svg class="icon"><use href="#i-chip"/></svg></span></div><div id="channel-list" class="channel-list"></div><p class="channel-footnote" id="channel-footnote">Nama sensor mengikuti repo; nilai awal berupa simulasi.</p></section>
+        </div>
+        <div class="environment-grid" aria-label="Sensor lingkungan DHT22">
+          <article class="environment-card"><div><span class="eyebrow">DHT22 · CHAMBER</span><h3>Lingkungan ruang sampel</h3></div><div class="environment-values"><span><strong id="dht1-temp">—</strong> °C</span><span><strong id="dht1-hum">—</strong> % RH</span></div></article>
+          <article class="environment-card"><div><span class="eyebrow">DHT22 · AMBIEN</span><h3>Lingkungan sekitar</h3></div><div class="environment-values"><span><strong id="dht2-temp">—</strong> °C</span><span><strong id="dht2-hum">—</strong> % RH</span></div></article>
+        </div>
+      </section>
+
+      <section class="panel platform5c-panel" id="platform5c" aria-labelledby="platform5c-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">KELAS 5C · PLATFORM CLOUD</p><h2 id="platform5c-title">Kesehatan Penerimaan, Perangkat &amp; Alarm</h2><p class="panel-subtitle">Pemantauan kontrak MQTT (EMQX Cloud) dan penyimpanan Azure Cosmos DB.</p></div>
+          <span class="outline-tag" id="platform5c-status">Memeriksa backend…</span>
+        </div>
+
+        <div class="ingestion-grid" aria-label="Penghitung kesehatan penerimaan">
+          <article class="ingestion-card"><span>Pesan Diterima</span><strong id="cnt-received">0</strong><small>Total masuk dari broker</small></article>
+          <article class="ingestion-card ok"><span>Tersimpan Sah</span><strong id="cnt-accepted">0</strong><small>Lolos validasi skema v1.0</small></article>
+          <article class="ingestion-card warn"><span>Ditolak (Surat Mati)</span><strong id="cnt-rejected">0</strong><small>Gagal skema / ukuran / ID</small></article>
+          <article class="ingestion-card info"><span>Duplikat Dibuang</span><strong id="cnt-duplicates">0</strong><small>Deduplikasi Cosmos DB (409)</small></article>
+        </div>
+
+        <div class="platform5c-subhead"><h3>Daftar Perangkat Terdaftar (3 Keadaan · D1 &amp; D2)</h3><button type="button" class="text-button" id="refresh-platform5c">Muat ulang</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>PERANGKAT</th><th>TENANT</th><th>KEADAAN (D1)</th><th>FIRMWARE TELEMETRI (D2)</th><th>SLOT</th><th>MODE</th><th>HEAP BEBAS &amp; RSSI</th><th>TERAKHIR TERLIHAT</th></tr></thead>
+            <tbody id="devices-5c-body"><tr><td colspan="8" class="empty-table">Belum ada perangkat terdaftar.</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="platform5c-subhead">
+          <h3>Visualisasi Inferensi 6 Gas (telemetry/inference)</h3>
+          <label class="checkbox-inline"><input type="checkbox" id="filter-non-synthetic" checked> Hanya data nyata (<code>synthetic = false</code>)</label>
+        </div>
+        <div class="inference-5c-grid">
+          <div class="inference-latest-card">
+            <div class="inference-latest-head">
+              <div><span class="eyebrow">PREDIKSI TERBARU</span><strong id="inf-latest-label">—</strong></div>
+              <div class="inference-meta"><span id="inf-latest-latency">Latensi: — µs</span><span id="inf-latest-source">Cuplikan: —</span></div>
+            </div>
+            <div id="inf-prob-bars" class="prob-bars"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>PERANGKAT</th><th>LABEL</th><th>SKOR MAKS</th><th>LATENSI (µs)</th><th>MODE</th><th>WAKTU</th></tr></thead>
+              <tbody id="inf-5c-body"><tr><td colspan="6" class="empty-table">Belum ada hasil inferensi kontrak v1.0.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="platform5c-split">
+          <div>
+            <div class="platform5c-subhead"><h3>Riwayat Alarm (D6)</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>PERANGKAT</th><th>JENIS &amp; TINGKAT</th><th>NILAI / AMBANG</th><th>PESAN</th><th>WAKTU</th></tr></thead>
+                <tbody id="alarms-5c-body"><tr><td colspan="5" class="empty-table">Belum ada alarm.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="platform5c-subhead"><h3>Surat Mati / Muatan Ditolak (D5)</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>TOPIK</th><th>ALASAN PENOLAKAN</th><th>WAKTU</th><th>DETAIL</th></tr></thead>
+                <tbody id="dlq-5c-body"><tr><td colspan="4" class="empty-table">Belum ada muatan ditolak.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel history-panel" id="history" aria-labelledby="history-title"><div class="panel-heading"><div><p class="eyebrow">READING LOG</p><h2 id="history-title">Riwayat pembacaan</h2><p class="panel-subtitle">Riwayat mode terpilih, maksimal 500 pesan per mode di browser.</p></div><label class="select-label"><span class="sr-only">Filter sumber riwayat</span><select id="history-filter"><option value="all">Semua sumber</option><option value="simulation">Simulasi</option><option value="manual">Impor JSON</option><option value="mqtt">MQTT</option></select></label></div><div class="table-wrap"><table><thead><tr><th>PERANGKAT</th><th>WAKTU TERIMA</th><th>PREDIKSI / STATUS</th><th>CONFIDENCE</th><th>CARA MASUK</th><th><span class="sr-only">Detail</span></th></tr></thead><tbody id="history-body"></tbody></table></div><div class="history-footer"><span id="history-summary">0 pesan</span><div class="pagination"><button id="previous-page" class="small-button" aria-label="Halaman sebelumnya">←</button><span id="page-number">1 / 1</span><button id="next-page" class="small-button" aria-label="Halaman berikutnya">→</button></div></div><p id="storage-note" class="storage-note" hidden></p></section>
+
+      <section class="panel ota-panel" id="ota" aria-labelledby="ota-title">
+        <div class="panel-heading"><div><p class="eyebrow">FIRMWARE MANAGEMENT</p><h2 id="ota-title">Firmware OTA</h2><p class="panel-subtitle">Siapkan berkas aplikasi ESP32-S3 untuk pembaruan perangkat.</p></div><span class="outline-tag" id="ota-server-badge">Memeriksa server…</span></div>
+        <div class="ota-grid">
+          <form id="ota-form" class="ota-form">
+            <label class="firmware-picker" for="firmware-file"><span class="soft-icon"><svg class="icon"><use href="#i-chip"/></svg></span><strong>Pilih firmware .bin</strong><span>Berkas aplikasi ESP32-S3 · maksimum 8 MiB</span><input type="file" id="firmware-file" accept=".bin,application/octet-stream" required></label>
+            <p class="selected-file" id="firmware-selection">Belum ada berkas dipilih.</p>
+            <div class="ota-fields"><label class="field-label">Perangkat tujuan<input id="firmware-device" value="enose-01" maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9._-]*" required></label><label class="field-label">Versi baru<input id="firmware-version" placeholder="contoh: 1.0.1" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._+\-]*" required></label></div>
+            <div class="upload-progress" id="firmware-progress-wrap" hidden><div><span id="firmware-progress-label">Mengunggah ke server…</span><span id="firmware-progress-text">0%</span></div><progress id="firmware-progress" value="0" max="100">0%</progress></div>
+            <p class="form-error" id="firmware-error" role="alert" hidden></p>
+            <div class="ota-actions"><button class="button primary" id="firmware-upload" type="submit" disabled>Unggah ke server<svg class="icon"><use href="#i-arrow"/></svg></button><span id="ota-availability" class="ota-hint">Jalankan node serve.mjs untuk mengunggah.</span></div>
+          </form>
+          <div class="ota-state"><p class="eyebrow">UPDATE STATUS</p><h3 id="ota-state-title">Menunggu berkas</h3><p id="ota-state-description">Unggah berkas terlebih dahulu untuk menyiapkan paket pembaruan.</p><ol class="ota-steps"><li id="ota-step-file"><span>01</span>Pilih berkas aplikasi</li><li id="ota-step-upload"><span>02</span>Simpan di server lokal</li><li><span>03</span>Kirim instruksi melalui MQTT<small>Menunggu integrasi backend</small></li><li><span>04</span>ESP32 mengunduh dan memperbarui<small>Menunggu handler OTA firmware</small></li></ol><div class="ota-note"><svg class="icon"><use href="#i-info"/></svg><span>Unggah selesai berarti berkas tersimpan di laptop. Status pemasangan baru dapat dipastikan dari balasan ESP32.</span></div></div>
+        </div>
+        <div class="firmware-list-heading"><h3>Kirim Kampanye OTA ke EMQX Cloud (D4)</h3><span class="outline-tag" id="ota-campaign-badge">MQTT ota/offer &amp; ota/chunk</span></div>
+        <form id="ota-campaign-form" class="ota-campaign-form">
+          <div class="ota-campaign-fields">
+            <label class="field-label">Tenant<input id="camp-tenant" value="kel08" maxlength="40" required></label>
+            <label class="field-label">Device ID<input id="camp-device" value="g08-b01" maxlength="80" required></label>
+            <label class="field-label">Versi Baru<input id="camp-fw-version" placeholder="1.0.1" maxlength="32" required></label>
+            <label class="field-label">Version Code<input id="camp-fw-code" type="number" min="1" value="2" required></label>
+            <label class="field-label">Chunk (byte)<input id="camp-chunk-size" type="number" min="64" max="2048" value="2048" required></label>
+            <label class="field-label">Timeout Unduh (s)<input id="camp-timeout-dl" type="number" min="10" value="120" required></label>
+            <label class="field-label">Timeout Self-Test (s)<input id="camp-timeout-st" type="number" min="5" value="30" required></label>
+            <label class="field-label">Jeda Chunk (ms)<input id="camp-chunk-delay" type="number" min="150" max="1000" value="200" required></label>
+            <label class="field-label">Berkas .bin<input id="camp-file" type="file" accept=".bin,application/octet-stream" required></label>
+          </div>
+          <div class="ota-campaign-actions">
+            <label class="checkbox-inline"><input type="checkbox" id="camp-allow-downgrade"> Izinkan downgrade</label>
+            <label class="checkbox-inline"><input type="checkbox" id="camp-corrupt-hash"> Uji negatif: <code>fw_sha256</code> salah (T-OTA-02)</label>
+            <button type="submit" class="button primary" id="camp-submit">Mulai Kampanye OTA<svg class="icon"><use href="#i-arrow"/></svg></button>
+            <span id="camp-result" class="ota-hint"></span>
+          </div>
+        </form>
+
+        <div class="firmware-list-heading"><h3>Kemajuan Kampanye OTA per Perangkat (D4)</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>PERANGKAT</th><th>KAMPANYE</th><th>KEADAAN</th><th>POTONGAN</th><th>LAMA DI KEADAAN</th></tr></thead>
+            <tbody id="ota-progress-body"><tr><td colspan="5" class="empty-table">Belum ada kampanye OTA aktif.</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="firmware-list-heading"><h3>Berkas firmware tersimpan</h3><button id="firmware-refresh" class="text-button" type="button">Muat ulang</button></div>
+        <div class="table-wrap"><table><thead><tr><th>BERKAS / VERSI</th><th>PERANGKAT</th><th>UKURAN</th><th>STATUS</th><th>BERKAS</th></tr></thead><tbody id="firmware-list"><tr><td colspan="5" class="empty-table">Belum ada firmware di server lokal.</td></tr></tbody></table></div>
+      </section>
+
+      <section class="workflow-section" id="workflow" aria-labelledby="workflow-title"><div class="section-heading"><div><p class="eyebrow">PROJECT CONNECTIONS</p><h2 id="workflow-title">Satu alur, dari sensor ke layar.</h2></div><span class="outline-tag">Dashboard &amp; unggah firmware lokal</span></div><div class="workflow-grid">
+        <article class="workflow-card"><span class="step-number">01</span><h3>Sensor + Edge AI</h3><p>Data MQ/TGS diproses model pada ESP32-S3.</p><span class="status-tag planned">Integrasi berikutnya</span></article>
+        <article class="workflow-card"><span class="step-number">02</span><h3>EMQX Cloud Serverless</h3><p>Kontrak topik: <code>iot5/{tenant}/{device_id}/...</code></p><span class="status-tag planned" id="workflow-mqtt">Menunggu koneksi</span></article>
+        <article class="workflow-card"><span class="step-number">03</span><h3>Backend Rust + Azure Cosmos DB</h3><p>Validasi skema, deduplikasi (409), surat mati, &amp; server OTA.</p><span class="status-tag planned" id="workflow-backend">Menunggu API lokal</span></article>
+        <article class="workflow-card current"><span class="step-number">04</span><h3>Dashboard</h3><p>Prediksi, grafik, riwayat, dan ekspor data.</p><span class="status-tag ready">MQTT, simulasi, dan impor JSON</span></article>
+      </div></section>
+      <footer class="page-footer"><span><strong>E.Nose</strong> · Electronic Nose for Coffee</span><span>Teknologi IoT / Teknik Instrumentasi ITS</span></footer>
+    </main>
+  </div>
+
+  <dialog id="json-dialog" aria-labelledby="json-title"><form id="json-form"><div class="dialog-heading"><div><p class="eyebrow">TELEMETRY INPUT</p><h2 id="json-title">Coba JSON milikmu</h2></div><button class="icon-button" type="button" id="close-json" aria-label="Tutup"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="dialog-description">Tempel pesan LED/firmware ti_project atau JSON sensor. Pembaruan otomatis dijeda saat data diimpor.</p><label class="field-label" for="json-input">Payload JSON</label><textarea id="json-input" rows="12" spellcheck="false" required></textarea><p class="field-hint">Pesan LED/firmware tanpa data sensor diterima. Jika device_id belum dikirim, pesan diberi penanda tanpa ID. Nilai confidence_pct, jika tersedia, berupa angka 0–100.</p><p class="form-error" id="json-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" class="button secondary" id="example-button">Isi contoh</button><button type="submit" class="button primary">Tampilkan data<svg class="icon"><use href="#i-arrow"/></svg></button></div></form></dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-heading"><div><p class="eyebrow">MESSAGE DETAIL</p><h2 id="detail-title">Detail payload</h2></div><button class="icon-button" id="close-detail" aria-label="Tutup"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="dialog-description" id="detail-description"></p><pre id="detail-payload"></pre></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><div class="noscript-note">Aktifkan JavaScript untuk menjalankan dashboard.</div></noscript>
+</body>
+</html>

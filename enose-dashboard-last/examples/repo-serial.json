@@ -1,0 +1,18 @@
+{
+  "sensors": {
+    "mq6": 1250.45,
+    "mq135": 820.10,
+    "mq3": 450.30,
+    "mq7": 610.80,
+    "tgs2611": 1540.20,
+    "tgs2602": 1120.00,
+    "tgs2600": 980.50,
+    "tgs2620": 1310.75,
+    "dht1_temp": 28.50,
+    "dht1_hum": 65.20,
+    "dht2_temp": 28.70,
+    "dht2_hum": 64.90
+  },
+  "status": {"inlet_pump":false,"inlet_valve":false,"outlet_pump":false,"outlet_valve":false,"inlet_time":0,"outlet_time":0,"elapsed_time":0},
+  "timestamp":12055
+}
